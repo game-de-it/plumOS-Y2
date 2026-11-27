@@ -1,6 +1,6 @@
 # plumOS-Y2
 
-[日本語](README_JA.md) · [Download v0.1.0](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.0)
+[日本語](README_JA.md) · [Latest player update v0.1.1](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.1) · [First-install firmware v0.1.0](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.0)
 
 plumOS-Y2 is a music-player firmware for the **Innioasis Y2 running stock firmware 3.2.8**. It adds a plumOS boot logo and a physical-button-operated player to the Y2 system.
 
@@ -18,7 +18,7 @@ Download `plumOS-Y2-v0.1.0-Stock328.zip` from the [v0.1.0 release](https://githu
 
 The package selects the `LOGO` and `ANDROID` partitions. It does not select boot, preloader, recovery or userdata. A firmware write can still fail or make recovery necessary.
 
-For subsequent **player-only** updates, copy `plumOS-Y2-v0.1.0-player.apk` to `Updates` through the player’s USB storage setting, safely eject the disk, end sharing, and select **Settings → Update player**. An APK update alone does not change the boot logo.
+For subsequent **player-only** updates, copy the [latest player APK](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.1) to `Updates` through the player’s USB storage setting, safely eject the disk, end sharing, and select **Settings → Update player**. An APK update alone does not change the boot logo.
 
 ## Music and controls
 
@@ -27,7 +27,8 @@ For subsequent **player-only** updates, copy `plumOS-Y2-v0.1.0-player.apk` to `U
 - Use ten themes, equalizer presets, shuffle/repeat and A-B repeat.
 - Hold previous/next to rewind/fast-forward; seek speed increases every five seconds.
 - Adjust wheel sensitivity in Settings. Use the Y2's physical volume buttons for volume.
-- Transfer music through USB storage using Finder or Windows Explorer; copy files into `Music` and end USB sharing before playback.
+- Browse **Directories → Internal storage** or **Directories → SD card**. The SD card entry appears when a card is mounted; playback queues the selected folder's music.
+- USB storage presents both internal music storage and an inserted SD card to Finder or Windows Explorer. Add or delete music on either disk, safely eject **both**, then end USB sharing before playback.
 - Use Bluetooth audio, FM radio, click sound, vibration, brightness and Android settings.
 
 The stock frontend is suppressed while plumOS is in use. The original photo, e-book, calculator and calendar screens are not part of this player. FM reception requires wired earphones as an antenna and airplane mode off.

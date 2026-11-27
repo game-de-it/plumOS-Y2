@@ -32,6 +32,8 @@ final class UiText {
         add("古いバージョンには更新できません", "Cannot install an older version");
         add("再生中", "Now Playing"); add("アルバム", "Albums"); add("曲", "Songs");
         add("ディレクトリ", "Directories");
+        add("内蔵ストレージ", "Internal storage"); add("SDカード", "SD card");
+        add("SDカードがありません", "SD card not found");
         add("音楽を再スキャン", "Rescan music");
         add("キャッシュ削除・再構築", "Clear and rebuild cache");
         add("差分を確認しています", "Checking for changes");

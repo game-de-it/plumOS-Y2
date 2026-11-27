@@ -363,7 +363,8 @@ public final class MainActivity extends Activity {
                         String playingPath = playingIndex >= 0 && playingIndex < tracks.size() ?
                                 tracks.get(playingIndex).path : null;
                         if (namesFirst != fileNameFirst) { refreshLibrary(); return; }
-                        directoryRoot = foundMusicRoot;
+                        if (directoryRoot == null || !directoryRoot.getAbsolutePath().startsWith("/storage/sdcard1"))
+                            directoryRoot = foundMusicRoot;
                         tracks = found;
                         shuffleHistory.clear();
                         playingIndex = -1;
@@ -390,7 +391,8 @@ public final class MainActivity extends Activity {
         if (page == Page.HOME) return HOME.length;
         if (page == Page.ALBUMS) return albums.size();
         if (page == Page.SONGS) return tracks.size();
-        if (page == Page.DIRECTORY) return directoryFolders.size() + directorySongs.size();
+        if (page == Page.DIRECTORY) return currentDirectory == null ? 2 :
+                directoryFolders.size() + directorySongs.size();
         if (page == Page.ALBUM_SONGS) return albumTracks().size();
         if (page == Page.THEMES) return themes.size();
         if (page == Page.SETTINGS) return SETTINGS_ITEMS.length;
@@ -413,6 +415,7 @@ public final class MainActivity extends Activity {
         if (page == Page.ALBUMS) return metadata(albums.get(i));
         if (page == Page.SONGS) return fileNameFirst ? tracks.get(i).fileName : tracks.get(i).title;
         if (page == Page.DIRECTORY) {
+            if (currentDirectory == null) return tr(i == 0 ? "内蔵ストレージ" : "SDカード");
             if (i < directoryFolders.size()) return directoryFolders.get(i).getName();
             Library.Track track = directorySongs.get(i-directoryFolders.size());
             return fileNameFirst ? track.fileName : track.title;
@@ -470,11 +473,18 @@ public final class MainActivity extends Activity {
             if (entry.isDirectory() && entry.getName().equalsIgnoreCase("music")) return entry;
         return new File(storage, "music");
     }
+    private File sdCardRoot() {
+        File root = new File("/storage/sdcard1");
+        return root.isDirectory() && root.listFiles() != null ? root : null;
+    }
     private void openMusicRoot() {
-        if (directoryRoot == null) directoryRoot = new File(Environment.getExternalStorageDirectory(), "Music");
+        directoryRoot = musicRoot();
         directoryFocusPath = null;
-        currentDirectory = directoryRoot;
-        refreshDirectory();
+        currentDirectory = sdCardRoot() == null ? directoryRoot : null;
+        directoryFolders.clear(); directorySongs.clear();
+        directoryLoading = false;
+        displayedDirectory = null;
+        if (currentDirectory != null) refreshDirectory();
         navigate(Page.DIRECTORY);
     }
     private void refreshDirectory() {
@@ -581,7 +591,7 @@ public final class MainActivity extends Activity {
     }
     private String subtitle(int i) {
         if (page == Page.SONGS || page == Page.ALBUM_SONGS ||
-                page == Page.DIRECTORY && i >= directoryFolders.size()) {
+                page == Page.DIRECTORY && currentDirectory != null && i >= directoryFolders.size()) {
             Library.Track track = page == Page.SONGS ? tracks.get(i) :
                     page == Page.ALBUM_SONGS ? albumTracks().get(i) :
                     directorySongs.get(i-directoryFolders.size());
@@ -602,8 +612,10 @@ public final class MainActivity extends Activity {
         if (page == Page.HOME) return tr("ミュージック");
         if (page == Page.ALBUMS) return tr("アルバム");
         if (page == Page.SONGS) return tr("曲") + "  " + tracks.size();
-        if (page == Page.DIRECTORY) return currentDirectory == null ||
-                currentDirectory.equals(directoryRoot) ? "Music" : currentDirectory.getName();
+        if (page == Page.DIRECTORY) return currentDirectory == null ? tr("ディレクトリ") :
+                currentDirectory.equals(directoryRoot) ?
+                (directoryRoot.getAbsolutePath().startsWith("/storage/sdcard1") ? tr("SDカード") : "Music") :
+                currentDirectory.getName();
         if (page == Page.ALBUM_SONGS) return metadata(currentAlbum);
         if (page == Page.THEMES) return tr("テーマ");
         if (page == Page.SETTINGS) return tr("設定");
@@ -669,7 +681,13 @@ public final class MainActivity extends Activity {
             queueDirectory = null; shuffleHistory.clear();
             playTrack(chosen);
         } else if (page == Page.DIRECTORY) {
-            if (selection < directoryFolders.size()) {
+            if (currentDirectory == null) {
+                directoryRoot = selection == 0 ? musicRoot() : sdCardRoot();
+                if (directoryRoot == null) { message = tr("SDカードがありません"); screen.invalidate(); return; }
+                currentDirectory = directoryRoot;
+                directoryFocusPath = null;
+                refreshDirectory(); navigate(Page.DIRECTORY);
+            } else if (selection < directoryFolders.size()) {
                 currentDirectory = directoryFolders.get(selection);
                 directoryFocusPath = null;
                 refreshDirectory(); navigate(Page.DIRECTORY);
@@ -844,7 +862,16 @@ public final class MainActivity extends Activity {
             }
         }
         else if (page == Page.DIRECTORY) {
-            if (currentDirectory != null && !currentDirectory.equals(directoryRoot)) {
+            if (currentDirectory == null) { navigate(Page.HOME); selection = 3; }
+            else if (currentDirectory.equals(directoryRoot) && sdCardRoot() != null) {
+                currentDirectory = null;
+                directoryFolders.clear(); directorySongs.clear();
+                directoryLoading = false;
+                displayedDirectory = null;
+                navigate(Page.DIRECTORY);
+                selection = directoryRoot.getAbsolutePath().startsWith("/storage/sdcard1") ? 1 : 0;
+            }
+            else if (currentDirectory != null && !currentDirectory.equals(directoryRoot)) {
                 File child = currentDirectory;
                 currentDirectory = currentDirectory.getParentFile();
                 directoryFocusPath = child.getAbsolutePath();
@@ -2416,7 +2443,7 @@ public final class MainActivity extends Activity {
                 } else fill(c, 0, y+row-1, width, 1, theme.divider);
                 int color = i == selection ? theme.selectedText : theme.text;
                 boolean songRow = page == Page.SONGS || page == Page.ALBUM_SONGS ||
-                        page == Page.DIRECTORY && i >= directoryFolders.size();
+                        page == Page.DIRECTORY && currentDirectory != null && i >= directoryFolders.size();
                 String detail = songRow ? subtitle(i) : "";
                 float baseline = detail.length() > 0 ? y + row*(theme.pixelPrimary && theme.primaryScale > 1 ? .46f : .49f) : y + row*.66f;
                 if (i == selection && (songRow || settingsPage || page == Page.DIRECTORY))
@@ -2426,7 +2453,7 @@ public final class MainActivity extends Activity {
                     text(c, detail, 13, y + row*(theme.pixelPrimary && theme.primaryScale > 1 ? .91f : .86f), Math.max(11, theme.fontSize-5),
                             i == selection ? color : theme.muted, false, width-28);
                 if (page == Page.HOME || page == Page.ALBUMS ||
-                        page == Page.DIRECTORY && i < directoryFolders.size() ||
+                        page == Page.DIRECTORY && (currentDirectory == null || i < directoryFolders.size()) ||
                         page == Page.APK_FILES && i < apkEntries.size() && apkEntries.get(i).isDirectory())
                     text(c, "›", width-26, y+row*.67f, 25, color, true, 0);
             }

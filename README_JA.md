@@ -1,6 +1,6 @@
 # plumOS-Y2
 
-[English](README.md) · [v0.1.0 をダウンロード](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.0)
+[English](README.md) · [最新アプリ更新 v0.1.1](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.1) · [初回導入FW v0.1.0](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.0)
 
 plumOS-Y2は、**純正FW 3.2.8を搭載したInnioasis Y2**用の音楽プレイヤーFWです。plumOSの起動ロゴと、物理ボタンで操作するプレイヤーを追加します。
 
@@ -18,7 +18,7 @@ plumOS-Y2は、**純正FW 3.2.8を搭載したInnioasis Y2**用の音楽プレ�
 
 このZIPが選択するのは`LOGO`と`ANDROID`パーティションです。boot・preloader・recovery・userdataは選択しません。ただし、FW書き込みには失敗や復旧が必要になる可能性があります。
 
-以降、**プレイヤーだけ**を更新する場合は`plumOS-Y2-v0.1.0-player.apk`をUSBストレージで`Updates`へコピーし、PCで安全に取り外して共有を終了した後、**設定 → アプリを更新**から選びます。APKだけでは起動ロゴは変わりません。
+以降、**プレイヤーだけ**を更新する場合は[最新版のAPK](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.1)をUSBストレージで`Updates`へコピーし、PCで安全に取り外して共有を終了した後、**設定 → アプリを更新**から選びます。APKだけでは起動ロゴは変わりません。
 
 ## 音楽と操作
 
@@ -27,7 +27,8 @@ plumOS-Y2は、**純正FW 3.2.8を搭載したInnioasis Y2**用の音楽プレ�
 - 10種類のテーマ、EQ、シャッフル／リピート、A-Bリピートを使えます。
 - 前曲／次曲キーの長押しで巻き戻し／早送りできます。5秒ごとにシーク速度が上がります。
 - 設定でホイール感度を変更できます。音量はY2本体の物理音量ボタンで調整します。
-- FinderやWindows ExplorerからUSBストレージで`Music`へ曲を転送できます。再生前に共有を終了してください。
+- **ディレクトリ → 内蔵ストレージ／SDカード**から各領域を開けます。SDカードの入口はカードをマウントしたときに表示され、選択したフォルダ内の曲を再生対象にします。
+- USBストレージでは内蔵音楽領域と挿入中のSDカードがFinderやWindows Explorerに表示されます。どちらのディスクでも曲の追加・削除ができます。**両方を安全に取り外し**、共有を終了してから再生してください。
 - Bluetooth音声、FMラジオ、クリック音、バイブ、画面輝度、Android設定に対応します。
 
 plumOS使用中は純正FEの起動を抑制します。純正の写真・電子書籍・電卓・カレンダー画面は、このプレイヤーには含まれません。FM受信にはアンテナとなる有線イヤホンが必要で、機内モードはOFFにしてください。
