@@ -4,6 +4,8 @@
 
 plumOS-Y2は、**純正FW 3.2.8を搭載したInnioasis Y2**用の音楽プレイヤーFWです。plumOSの起動ロゴと、物理ボタンで操作するプレイヤーを追加します。
 
+<p align="center"><img src="docs/images/plumos-y2-device.jpg" width="360" alt="plumOS起動ロゴを表示しているY2"></p>
+
 ## 初回インストール
 
 [v0.1.0リリース](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.0)から`plumOS-Y2-v0.1.0-Stock328.zip`をダウンロードしてください。対象は**純正FW 3.2.8のパーティション構成を持つY2のみ**です。Y1や、構成を確認していないY2には適用しないでください。

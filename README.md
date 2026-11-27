@@ -4,6 +4,8 @@
 
 plumOS-Y2 is a music-player firmware for the **Innioasis Y2 running stock firmware 3.2.8**. It adds a plumOS boot logo and a physical-button-operated player to the Y2 system.
 
+<p align="center"><img src="docs/images/plumos-y2-device.jpg" width="360" alt="Y2 displaying the plumOS boot logo"></p>
+
 ## First installation
 
 Download `plumOS-Y2-v0.1.0-Stock328.zip` from the [v0.1.0 release](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.0). This package is for **Y2 with the 3.2.8 stock firmware layout only**. Do not install it on Y1 or a Y2 with an unverified layout.
