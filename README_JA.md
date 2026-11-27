@@ -1,6 +1,6 @@
 # plumOS-Y2
 
-[English](README.md) · [最新アプリ更新 v0.1.1](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.1) · [初回導入FW v0.1.0](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.0)
+[English](README.md) · [v0.1.1をダウンロード](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.1)
 
 plumOS-Y2は、**純正FW 3.2.8を搭載したInnioasis Y2**用の音楽プレイヤーFWです。plumOSの起動ロゴと、物理ボタンで操作するプレイヤーを追加します。
 
@@ -8,7 +8,7 @@ plumOS-Y2は、**純正FW 3.2.8を搭載したInnioasis Y2**用の音楽プレ�
 
 ## 初回インストール
 
-[v0.1.0リリース](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.0)から`plumOS-Y2-v0.1.0-Stock328.zip`をダウンロードしてください。対象は**純正FW 3.2.8のパーティション構成を持つY2のみ**です。Y1や、構成を確認していないY2には適用しないでください。
+[v0.1.1リリース](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.1)から`plumOS-Y2-v0.1.1-Stock328.zip`をダウンロードしてください。対象は**純正FW 3.2.8のパーティション構成を持つY2のみ**です。Y1や、構成を確認していないY2には適用しないでください。
 
 1. 音楽をバックアップし、純正FWへ復旧できる手段を用意します。本体を充電します。
 2. MacでInnioasis Updaterを開き、**ファイルからインストール**を選びます。ZIPは展開せずに指定します。
@@ -18,7 +18,7 @@ plumOS-Y2は、**純正FW 3.2.8を搭載したInnioasis Y2**用の音楽プレ�
 
 このZIPが選択するのは`LOGO`と`ANDROID`パーティションです。boot・preloader・recovery・userdataは選択しません。ただし、FW書き込みには失敗や復旧が必要になる可能性があります。
 
-以降、**プレイヤーだけ**を更新する場合は[最新版のAPK](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.1)をUSBストレージで`Updates`へコピーし、PCで安全に取り外して共有を終了した後、**設定 → アプリを更新**から選びます。APKだけでは起動ロゴは変わりません。
+plumOS-Y2 v0.1.0を導入済みの本体はFWを再書き込みせず、[v0.1.1のAPK](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.1)だけで更新できます。USBストレージで`Updates`へコピーし、PCで安全に取り外して共有を終了した後、**設定 → アプリを更新**から選びます。APKだけでは起動ロゴは変わりません。
 
 ## 音楽と操作
 

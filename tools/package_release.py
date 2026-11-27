@@ -21,8 +21,11 @@ def main():
     parser.add_argument('--scatter', type=Path, required=True)
     parser.add_argument('--system', type=Path, required=True)
     parser.add_argument('--logo', type=Path, required=True)
+    parser.add_argument('--version', required=True)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+    if not re.fullmatch(r'\d+\.\d+\.\d+', args.version):
+        raise SystemExit('Version must be numeric, for example 0.1.1')
     if args.output.exists():
         raise SystemExit('Output already exists')
     if args.system.stat().st_size != 0x33400000 or args.logo.stat().st_size >= 0x300000:
@@ -56,12 +59,12 @@ def main():
         archive.write(args.system, 'system.img')
         archive.writestr('SHA256SUMS', sums)
         archive.writestr('README.txt',
-                         'plumOS-Y2 v0.1.0 for Y2 stock 3.2.8.\n'
+                         f'plumOS-Y2 v{args.version} for Y2 stock 3.2.8.\n'
                          'Updater CE Install from File: LOGO and ANDROID only.\n'
                          'No boot, preloader, recovery or userdata partition is selected.\n'
                          'Back up music and keep the original firmware for recovery.\n')
         archive.writestr('fw_package.ini',
-                         '[Firmware]\nsoftware_name = plumOS Y2\nversion = 0.1.0\n'
+                         f'[Firmware]\nsoftware_name = plumOS Y2\nversion = {args.version}\n'
                          'target_model = Y2\ntarget_type = Stock\n'
                          'description = plumOS Y2 player and boot logo based on stock 3.2.8\n'
                          'enabled = true\n')

@@ -1,6 +1,6 @@
 # plumOS-Y2
 
-[日本語](README_JA.md) · [Latest player update v0.1.1](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.1) · [First-install firmware v0.1.0](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.0)
+[日本語](README_JA.md) · [Download v0.1.1](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.1)
 
 plumOS-Y2 is a music-player firmware for the **Innioasis Y2 running stock firmware 3.2.8**. It adds a plumOS boot logo and a physical-button-operated player to the Y2 system.
 
@@ -8,7 +8,7 @@ plumOS-Y2 is a music-player firmware for the **Innioasis Y2 running stock firmwa
 
 ## First installation
 
-Download `plumOS-Y2-v0.1.0-Stock328.zip` from the [v0.1.0 release](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.0). This package is for **Y2 with the 3.2.8 stock firmware layout only**. Do not install it on Y1 or a Y2 with an unverified layout.
+Download `plumOS-Y2-v0.1.1-Stock328.zip` from the [v0.1.1 release](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.1). This package is for **Y2 with the 3.2.8 stock firmware layout only**. Do not install it on Y1 or a Y2 with an unverified layout.
 
 1. Back up music and keep a working stock-firmware recovery method. Charge the Y2.
 2. On a Mac, open the Innioasis Updater and choose **Install from File**. Select the ZIP without extracting it.
@@ -18,7 +18,7 @@ Download `plumOS-Y2-v0.1.0-Stock328.zip` from the [v0.1.0 release](https://githu
 
 The package selects the `LOGO` and `ANDROID` partitions. It does not select boot, preloader, recovery or userdata. A firmware write can still fail or make recovery necessary.
 
-For subsequent **player-only** updates, copy the [latest player APK](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.1) to `Updates` through the player’s USB storage setting, safely eject the disk, end sharing, and select **Settings → Update player**. An APK update alone does not change the boot logo.
+Y2 devices already running plumOS-Y2 v0.1.0 can install the [v0.1.1 player APK](https://github.com/game-de-it/plumOS-Y2/releases/tag/v0.1.1) without reflashing firmware. Copy it to `Updates` through the player’s USB storage setting, safely eject the disk, end sharing, and select **Settings → Update player**. An APK update alone does not change the boot logo.
 
 ## Music and controls
 
