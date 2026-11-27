@@ -6,6 +6,7 @@ app/dist/
 app/third_party/libvlc/audio/extracted/
 build/
 release/
-*.bin
+/logo.bin
+/Y2.bin
 *.img
 *.keystore
